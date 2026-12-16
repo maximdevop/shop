@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jewelry-shine.com/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1f2b'/%3E%3Cpath d='M20 20h24l8 10-20 24-20-24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5f8a'/%3E%3Cpath d='M20 20h24l8 10-20 24-20-24z' fill='%23fff'/%3E%3C/svg%3E">
 <script>try{var th=localStorage.getItem("theme");if(th==="dark"||th==="light")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap">
 <style>
@@ -144,12 +144,12 @@ var CATS = [{k:"chain",ru:"Цепочки",ro:"Lănțișoare"},{k:"bracelet",ru:
 /* ⚠ Замените тексты на ваши реальные условия доставки, оплаты и ухода */
 var DELIVERY = {
  ru:{title:"Доставка, оплата и уход",items:[
-  {h:"Доставка",t:"Доставку или личную встречу согласуем в Telegram. Стоимость и сроки зависят от города, мы называем их при оформлении заказа."},
-  {h:"Оплата",t:"Способ оплаты обсуждаем при заказе."},
+  {h:"Доставка",t:"Отправляем Новой Почтой (Nova Post) по всей Молдове в удобное вам отделение. Когда посылка придёт, вы получите SMS. В Бельцах можно забрать при личной встрече. Срок и стоимость доставки подскажем при заказе."},
+  {h:"Оплата",t:"Оплата при получении в отделении Новой Почты, наличными или картой. Также можно оплатить заранее переводом на карту."},
   {h:"Уход за украшениями",t:"Снимайте украшения перед душем, бассейном и сном, не наносите на них духи. Храните в мешочке или коробке, протирайте мягкой сухой тканью."}]},
  ro:{title:"Livrare, plată și îngrijire",items:[
-  {h:"Livrare",t:"Livrarea sau întâlnirea o stabilim pe Telegram. Costul și termenul depind de oraș și le comunicăm la comandă."},
-  {h:"Plată",t:"Modalitatea de plată o discutăm la comandă."},
+  {h:"Livrare",t:"Expediem cu Nova Post în toată Moldova, la oficiul ales de dvs. Când coletul ajunge, primiți un SMS. În Bălți ne putem întâlni personal. Termenul și costul livrării vi le spunem la comandă."},
+  {h:"Plată",t:"Plata la primire, în oficiul Nova Post, cash sau cu cardul. Puteți plăti și în avans, prin transfer pe card."},
   {h:"Îngrijire",t:"Scoate bijuteriile înainte de duș, piscină și somn și nu aplica parfum pe ele. Păstrează-le în săculeț sau cutie și șterge-le cu o cârpă moale și uscată."}]}
 };
 /* Для каждого товара: cat — категория; st — статус: "new" (Новинка) или "out" (нет в наличии), без st = в наличии;
@@ -170,8 +170,8 @@ var PRODUCTS = [
 ];
 /* ====================================================================== */
 var T={
- ru:{h1:"Украшения, которые хочется носить",soon:"❄ Скоро обновление",p:"Цепочки, браслеты, кольца и серьги. Заказ в Telegram, отвечаем быстро.",cta:"Написать в Telegram",order:"Заказать",ph:"Здесь будет фото",zoom:"Нажмите, чтобы открыть фото",hint:"Двойной тап или щипок — приблизить",c:"Как заказать",cp:"Напишите нам в Telegram: выберите украшение, мы уточним детали и договоримся о доставке или встрече.",msg:"Здравствуйте! Хочу заказать: ",all:"Все",sd:"По умолчанию",sa:"Сначала дешевле",sh:"Сначала дороже",n:"Товаров: ",in:"В наличии",out:"Нет в наличии",nw:"Новинка",ask:"Спросить",mo:"Здравствуйте! Хочу узнать, когда будет в наличии: ",mat:"Материал: ",tl:"Светлая тема",td:"Тёмная тема",sl:"Сортировка"},
- ro:{h1:"Bijuterii pe care vrei să le porți",soon:"❄ În curând: actualizare",p:"Lănțișoare, brățări, inele și cercei. Comandă pe Telegram, răspundem rapid.",cta:"Scrie pe Telegram",order:"Comandă",ph:"Aici va fi fotografia",zoom:"Apasă pentru a deschide fotografia",hint:"Atinge de două ori sau ciupește pentru zoom",c:"Cum comanzi",cp:"Scrie-ne pe Telegram: alege bijuteria, stabilim detaliile și livrarea sau întâlnirea.",msg:"Bună ziua! Vreau să comand: ",all:"Toate",sd:"Implicit",sa:"Mai ieftin întâi",sh:"Mai scump întâi",n:"Produse: ",in:"În stoc",out:"Indisponibil",nw:"Nou",ask:"Întreabă",mo:"Bună ziua! Aș vrea să aflu când va fi din nou în stoc: ",mat:"Material: ",tl:"Temă luminoasă",td:"Temă întunecată",sl:"Sortare"}
+ ru:{h1:"Украшения, которые хочется носить",soon:"❄ Скоро обновление",p:"Цепочки, браслеты, кольца и серьги. Заказ в Telegram, доставка Новой Почтой по всей Молдове.",cta:"Написать в Telegram",order:"Заказать",ph:"Здесь будет фото",zoom:"Нажмите, чтобы открыть фото",hint:"Двойной тап или щипок — приблизить",c:"Как заказать",cp:"Напишите нам в Telegram: выберите украшение, мы уточним детали и договоримся о доставке или встрече.",msg:"Здравствуйте! Хочу заказать: ",msg2:"\n\nДля доставки Новой Почтой:\nИмя и фамилия: \nТелефон: \nГород и номер отделения: ",all:"Все",sd:"По умолчанию",sa:"Сначала дешевле",sh:"Сначала дороже",n:"Товаров: ",in:"В наличии",out:"Нет в наличии",nw:"Новинка",ask:"Спросить",mo:"Здравствуйте! Хочу узнать, когда будет в наличии: ",mat:"Материал: ",tl:"Светлая тема",td:"Тёмная тема",sl:"Сортировка"},
+ ro:{h1:"Bijuterii pe care vrei să le porți",soon:"❄ În curând: actualizare",p:"Lănțișoare, brățări, inele și cercei. Comandă pe Telegram, livrare cu Nova Post în toată Moldova.",cta:"Scrie pe Telegram",order:"Comandă",ph:"Aici va fi fotografia",zoom:"Apasă pentru a deschide fotografia",hint:"Atinge de două ori sau ciupește pentru zoom",c:"Cum comanzi",cp:"Scrie-ne pe Telegram: alege bijuteria, stabilim detaliile și livrarea sau întâlnirea.",msg:"Bună ziua! Vreau să comand: ",msg2:"\n\nPentru livrare cu Nova Post:\nNume și prenume: \nTelefon: \nOrașul și numărul oficiului: ",all:"Toate",sd:"Implicit",sa:"Mai ieftin întâi",sh:"Mai scump întâi",n:"Produse: ",in:"În stoc",out:"Indisponibil",nw:"Nou",ask:"Întreabă",mo:"Bună ziua! Aș vrea să aflu când va fi din nou în stoc: ",mat:"Material: ",tl:"Temă luminoasă",td:"Temă întunecată",sl:"Sortare"}
 };
 (function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var box=document.createElement("div");box.className="snow";box.setAttribute("aria-hidden","true");var n=innerWidth<520?16:30,ch=["❄","❅","❆","•"];for(var k=0;k<n;k++){var f=document.createElement("i");f.textContent=ch[k%ch.length];f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(10+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.opacity=String(0.35+Math.random()*0.5);box.appendChild(f);}document.body.appendChild(box);})();
 var lang="ru";
@@ -189,7 +189,7 @@ function card(i,pos){
  var b=out?'<span class="badge out">'+t.out+'</span>':(p.st==="new"?'<span class="badge">'+t.nw+'</span>':'');
  var pic=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(n)+'" decoding="async" loading="'+(pos<4?"eager":"lazy")+'">':esc(t.ph);
  var open=p.img?'<a class="pic has" href="'+esc(p.img)+'" data-i="'+i+'" aria-label="'+esc(t.zoom+": "+n)+'">':'<div class="pic">';
- return '<article class="card'+(out?' out':'')+'">'+open+pic+b+(p.img?'</a>':'</div>')+'<div class="info"><div class="name">'+esc(n)+'</div><div class="desc">'+esc(p["d"+lang])+'</div>'+(m?'<div class="mat">'+t.mat+esc(m)+'</div>':'')+'<div class="stock">'+(out?t.out:t.in)+'</div><div class="row"><span class="price">'+p.price+' '+PRICE_SUFFIX[lang]+'</span><a class="btn ghost" target="_blank" rel="noopener" href="'+tg((out?t.mo:t.msg)+n)+'">'+(out?t.ask:t.order)+'</a></div></div></article>';
+ return '<article class="card'+(out?' out':'')+'">'+open+pic+b+(p.img?'</a>':'</div>')+'<div class="info"><div class="name">'+esc(n)+'</div><div class="desc">'+esc(p["d"+lang])+'</div>'+(m?'<div class="mat">'+t.mat+esc(m)+'</div>':'')+'<div class="stock">'+(out?t.out:t.in)+'</div><div class="row"><span class="price">'+p.price+' '+PRICE_SUFFIX[lang]+'</span><a class="btn ghost" target="_blank" rel="noopener" href="'+tg(out?t.mo+n:t.msg+n+t.msg2)+'">'+(out?t.ask:t.order)+'</a></div></div></article>';
 }
 function drawGrid(){
  VISIBLE=vis();
@@ -233,7 +233,7 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
   cur=i;var p=PRODUCTS[i],t=T[lang];reset(false);
   img.src=p.img;img.alt=p[lang];
   cap.innerHTML=esc(p[lang])+"<small>"+p.price+" "+PRICE_SUFFIX[lang]+"</small>";
-  order.textContent=t.order;order.href=tg(t.msg+p[lang]);
+  order.textContent=t.order;order.href=tg(p.st==="out"?t.mo+p[lang]:t.msg+p[lang]+t.msg2);
   var n=list().length;document.getElementById("lbPrev").hidden=document.getElementById("lbNext").hidden=n<2;
  }
  function step(d){var a=list(),k=a.indexOf(cur);if(a.length<2)return;show(a[(k+d+a.length)%a.length]);}
