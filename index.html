@@ -19,9 +19,9 @@
 <script>try{var th=localStorage.getItem("theme");if(th==="dark"||th==="light")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap">
 <style>
-:root{--bg:#f4f4f2;--card:#fff;--ink:#16181c;--mute:#5d6470;--line:#d9dbdf;--acc:#7a1f2b;--accink:#fff;--ph:#e6e8ec;--ok:#2f8f5b;--ph2:#c9ced6;--glow1:rgba(122,31,43,.09);--glow2:rgba(196,160,110,.12);--dot:rgba(22,24,28,.07);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121316;--card:#1a1c21;--ink:#eceef1;--mute:#9aa1ad;--line:#2b2e35;--acc:#d9a3ac;--accink:#1a0f12;--ph:#23262c;--ok:#6fcf97;--ph2:#3a3e47;--glow1:rgba(217,163,172,.08);--glow2:rgba(196,160,110,.06);--dot:rgba(255,255,255,.05);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121316;--card:#1a1c21;--ink:#eceef1;--mute:#9aa1ad;--line:#2b2e35;--acc:#d9a3ac;--accink:#1a0f12;--ph:#23262c;--ok:#6fcf97;--ph2:#3a3e47;--glow1:rgba(217,163,172,.08);--glow2:rgba(196,160,110,.06);--dot:rgba(255,255,255,.05);color-scheme:dark}
+:root{--bg:#f1f6fa;--card:#fff;--ink:#14233a;--mute:#5b6b7f;--line:#d3e0ea;--acc:#2f5f8a;--accink:#fff;--ph:#e3edf5;--ok:#2f8f7a;--ph2:#bccfe0;--glow1:rgba(120,170,210,.20);--glow2:rgba(200,225,245,.40);--dot:rgba(47,95,138,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1620;--card:#132232;--ink:#e6f0f8;--mute:#8fa3b7;--line:#22384d;--acc:#9cc8ea;--accink:#0c1620;--ph:#1a2d3f;--ok:#7fd6c0;--ph2:#2d4860;--glow1:rgba(120,170,210,.12);--glow2:rgba(160,200,235,.08);--dot:rgba(190,220,245,.08);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1620;--card:#132232;--ink:#e6f0f8;--mute:#8fa3b7;--line:#22384d;--acc:#9cc8ea;--accink:#0c1620;--ph:#1a2d3f;--ok:#7fd6c0;--ph2:#2d4860;--glow1:rgba(120,170,210,.12);--glow2:rgba(160,200,235,.08);--dot:rgba(190,220,245,.08);color-scheme:dark}
 *{box-sizing:border-box}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,9 +31,19 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);padding:7px 14px;font:600 14px Manrope,sans-serif;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.hero{padding:40px 0 28px;max-width:640px}
+.hero{padding:40px 0 28px;max-width:640px;position:relative}
+.logo{padding-top:8px}
+.logo .last{position:relative;display:inline-block;isolation:isolate}
+.logohat{position:absolute;left:-.06em;top:-.36em;width:1.05em;height:1.05em;transform:rotate(14deg);transform-origin:42% 72%;pointer-events:none;overflow:visible}
+.logohat.back{z-index:-1}
+.logohat.front{z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 h1{font:600 clamp(36px,7vw,60px)/1.05 Cormorant Garamond,Georgia,serif;margin:0 0 14px}
 .hero p{color:var(--mute);margin:0 0 22px;font-size:17px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.snow i{position:absolute;top:-30px;font-style:normal;color:#7fb2d9;user-select:none;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,50vh,0) rotate(180deg)}100%{transform:translate3d(-10px,110vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.soon{display:inline-block;border:1px dashed var(--acc);color:var(--acc);border-radius:999px;padding:6px 14px;font:600 14px Manrope,system-ui,sans-serif;margin:0 0 18px}
 .btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;border:0;cursor:pointer;font-size:15px}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);padding:9px 14px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:16px;padding:12px 0 40px}
@@ -108,7 +118,7 @@ h2{font:600 30px Cormorant Garamond,Georgia,serif;margin:0 0 6px}
 <div class="wrap">
 <header><div class="logo" id="shopName"></div>
 <div class="hr"><button class="th" id="themeBtn" type="button"></button><div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="ro">RO</button></div></div></header>
-<section class="hero"><h1 id="t1"></h1><p id="t2"></p><a class="btn" id="cta1" target="_blank" rel="noopener"></a></section>
+<section class="hero"><h1 id="t1"></h1><div class="soon" id="soon"></div><p id="t2"></p><a class="btn" id="cta1" target="_blank" rel="noopener"></a></section>
 <section><div class="tools"><div class="chips" id="chips"></div><span class="cnt" id="cnt"></span><select class="sort" id="sort"></select></div><div class="grid" id="grid"></div></section>
 <section class="infos"><h2 id="t5"></h2><div class="i3" id="i3"></div></section>
 <section class="contact"><h2 id="t3"></h2><p id="t4"></p><div class="cbtns"><a class="btn" id="cta2" target="_blank" rel="noopener"></a><a class="btn ghost" id="vb" hidden></a><a class="btn ghost" id="ig" target="_blank" rel="noopener" hidden></a></div></section>
@@ -154,14 +164,15 @@ var PRODUCTS = [
  {ru:"Колье с белым сердцем Pandora, серебристое", ro:"Colier cu inimă albă Pandora, argintiu", dru:"Белое сердце с кристаллами, серебристая цепочка", dro:"Inimă albă cu cristale, lănțișor argintiu", price:550, img:"photos/beloe.jpg", cat:"necklace"},
  {ru:"Колье с красным сердцем Pandora", ro:"Colier cu inimă roșie Pandora", dru:"Красное сердце на тонкой цепочке", dro:"Inimă roșie pe lănțișor subțire", price:550, img:"photos/krasnoe.jpg", cat:"necklace"},
  {ru:"Колье с белым сердцем Pandora, золотистое", ro:"Colier cu inimă albă Pandora, auriu", dru:"Белое сердце с кристаллами, золотистая цепочка", dro:"Inimă albă cu cristale, lănțișor auriu", price:550, img:"photos/zolotoe.jpg", cat:"necklace"},
- {ru:"Колье с двумя сердцами Pandora", ro:"Colier cu două inimi Pandora", dru:"Белое и розовое сердца с кристаллами", dro:"Inimă albă și inimă roz cu cristale", price:550, img:"photos/dvoinoe.jpg", cat:"necklace"},
+ {ru:"Колье с двумя сердцами Pandora", ro:"Colier cu două inimi Pandora", dru:"Белое и розовое сердца с кристаллами", dro:"Inimă albă și inimă roz cu cristale", price:550, img:"photos/dvoinoe.jpg", cat:"necklace", st:"out"},
  {ru:"Мужской стальной браслет Lacoste", ro:"Brățară din oțel pentru bărbați Lacoste", dru:"Матовая сталь, широкое звено", dro:"Oțel mat, zale late", price:500, img:"photos/lacosta.jpg", cat:"bracelet"}
 ];
 /* ====================================================================== */
 var T={
- ru:{h1:"Украшения, которые хочется носить",p:"Цепочки, браслеты, кольца и серьги. Заказ в Telegram, отвечаем быстро.",cta:"Написать в Telegram",order:"Заказать",ph:"Здесь будет фото",zoom:"Нажмите, чтобы открыть фото",hint:"Двойной тап или щипок — приблизить",c:"Как заказать",cp:"Напишите нам в Telegram: выберите украшение, мы уточним детали и договоримся о доставке или встрече.",msg:"Здравствуйте! Хочу заказать: ",all:"Все",sd:"По умолчанию",sa:"Сначала дешевле",sh:"Сначала дороже",n:"Товаров: ",in:"В наличии",out:"Нет в наличии",nw:"Новинка",ask:"Спросить",mo:"Здравствуйте! Хочу узнать, когда будет в наличии: ",mat:"Материал: ",tl:"Светлая тема",td:"Тёмная тема",sl:"Сортировка"},
- ro:{h1:"Bijuterii pe care vrei să le porți",p:"Lănțișoare, brățări, inele și cercei. Comandă pe Telegram, răspundem rapid.",cta:"Scrie pe Telegram",order:"Comandă",ph:"Aici va fi fotografia",zoom:"Apasă pentru a deschide fotografia",hint:"Atinge de două ori sau ciupește pentru zoom",c:"Cum comanzi",cp:"Scrie-ne pe Telegram: alege bijuteria, stabilim detaliile și livrarea sau întâlnirea.",msg:"Bună ziua! Vreau să comand: ",all:"Toate",sd:"Implicit",sa:"Mai ieftin întâi",sh:"Mai scump întâi",n:"Produse: ",in:"În stoc",out:"Indisponibil",nw:"Nou",ask:"Întreabă",mo:"Bună ziua! Aș vrea să aflu când va fi din nou în stoc: ",mat:"Material: ",tl:"Temă luminoasă",td:"Temă întunecată",sl:"Sortare"}
+ ru:{h1:"Украшения, которые хочется носить",soon:"❄ Скоро обновление",p:"Цепочки, браслеты, кольца и серьги. Заказ в Telegram, отвечаем быстро.",cta:"Написать в Telegram",order:"Заказать",ph:"Здесь будет фото",zoom:"Нажмите, чтобы открыть фото",hint:"Двойной тап или щипок — приблизить",c:"Как заказать",cp:"Напишите нам в Telegram: выберите украшение, мы уточним детали и договоримся о доставке или встрече.",msg:"Здравствуйте! Хочу заказать: ",all:"Все",sd:"По умолчанию",sa:"Сначала дешевле",sh:"Сначала дороже",n:"Товаров: ",in:"В наличии",out:"Нет в наличии",nw:"Новинка",ask:"Спросить",mo:"Здравствуйте! Хочу узнать, когда будет в наличии: ",mat:"Материал: ",tl:"Светлая тема",td:"Тёмная тема",sl:"Сортировка"},
+ ro:{h1:"Bijuterii pe care vrei să le porți",soon:"❄ În curând: actualizare",p:"Lănțișoare, brățări, inele și cercei. Comandă pe Telegram, răspundem rapid.",cta:"Scrie pe Telegram",order:"Comandă",ph:"Aici va fi fotografia",zoom:"Apasă pentru a deschide fotografia",hint:"Atinge de două ori sau ciupește pentru zoom",c:"Cum comanzi",cp:"Scrie-ne pe Telegram: alege bijuteria, stabilim detaliile și livrarea sau întâlnirea.",msg:"Bună ziua! Vreau să comand: ",all:"Toate",sd:"Implicit",sa:"Mai ieftin întâi",sh:"Mai scump întâi",n:"Produse: ",in:"În stoc",out:"Indisponibil",nw:"Nou",ask:"Întreabă",mo:"Bună ziua! Aș vrea să aflu când va fi din nou în stoc: ",mat:"Material: ",tl:"Temă luminoasă",td:"Temă întunecată",sl:"Sortare"}
 };
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var box=document.createElement("div");box.className="snow";box.setAttribute("aria-hidden","true");var n=innerWidth<520?16:30,ch=["❄","❅","❆","•"];for(var k=0;k<n;k++){var f=document.createElement("i");f.textContent=ch[k%ch.length];f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(10+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.opacity=String(0.35+Math.random()*0.5);box.appendChild(f);}document.body.appendChild(box);})();
 var lang="ru";
 try{var s=localStorage.getItem("lang");if(s==="ro"||s==="ru")lang=s;}catch(e){}
 function tg(text){return "https://t.me/"+TELEGRAM+(text?"?text="+encodeURIComponent(text):"");}
@@ -191,8 +202,8 @@ function drawChips(){
 }
 function render(){
  var t=T[lang];document.documentElement.lang=lang;
- document.getElementById("shopName").textContent=SHOP_NAME;
- document.getElementById("t1").textContent=t.h1;document.getElementById("t2").textContent=t.p;
+ (function(){var el=document.getElementById("shopName"),ch=Array.from(SHOP_NAME),last=ch.pop()||"";el.textContent=ch.join("");var sp=document.createElement("span");sp.className="last";sp.textContent=last;sp.insertAdjacentHTML("beforeend",'<svg class="logohat back" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a45"/><stop offset=".55" stop-color="#e3262b"/><stop offset="1" stop-color="#a5121a"/></linearGradient></defs><path d="M12 72 C14 90 66 96 74 80 Z" transform="rotate(8 42 72)" fill="#6d0c13"/><path d="M12 70 C12 40 30 16 54 14 C76 12 90 30 92 54 C93 66 94 76 95 84 L89 85 C87 74 84 64 78 58 C76 64 74 68 72 70 Z" fill="url(#hatRed)"/><path d="M64 18 C80 22 90 36 92 54 C93 66 94 76 95 84 L89 85 C87 72 84 62 78 56 C74 42 70 28 64 18 Z" fill="#9c0f17" opacity=".45"/><ellipse cx="34" cy="30" rx="9" ry="3.5" transform="rotate(-38 34 30)" fill="#fff" opacity=".4"/></svg><svg class="logohat front" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hatFur" gradientUnits="userSpaceOnUse" x1="30" y1="62" x2="40" y2="84"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef2f6"/><stop offset="1" stop-color="#c3cfdb"/></linearGradient><radialGradient id="hatPom" gradientUnits="userSpaceOnUse" cx="90" cy="84" r="11"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef2f6"/><stop offset="1" stop-color="#c3cfdb"/></radialGradient></defs><rect x="10" y="65" width="64" height="14" rx="7" transform="rotate(8 42 72)" fill="url(#hatFur)"/><g fill="url(#hatFur)"><circle cx="15.2" cy="61.2" r="4.5"/><circle cx="13.3" cy="75.0" r="4.5"/><circle cx="22.2" cy="62.1" r="4.5"/><circle cx="20.2" cy="76.0" r="4.5"/><circle cx="29.1" cy="63.1" r="4.5"/><circle cx="27.2" cy="77.0" r="4.5"/><circle cx="36.0" cy="64.1" r="4.5"/><circle cx="34.1" cy="78.0" r="4.5"/><circle cx="43.0" cy="65.1" r="4.5"/><circle cx="41.0" cy="78.9" r="4.5"/><circle cx="49.9" cy="66.0" r="4.5"/><circle cx="48.0" cy="79.9" r="4.5"/><circle cx="56.8" cy="67.0" r="4.5"/><circle cx="54.9" cy="80.9" r="4.5"/><circle cx="63.8" cy="68.0" r="4.5"/><circle cx="61.8" cy="81.9" r="4.5"/><circle cx="70.7" cy="69.0" r="4.5"/><circle cx="68.8" cy="82.8" r="4.5"/><circle cx="10.3" cy="67.5" r="7"/><circle cx="73.7" cy="76.5" r="7"/></g><g fill="url(#hatPom)"><circle cx="92" cy="87" r="6.5"/><circle cx="97.5" cy="87.0" r="3.2"/><circle cx="95.9" cy="90.9" r="3.2"/><circle cx="92.0" cy="92.5" r="3.2"/><circle cx="88.1" cy="90.9" r="3.2"/><circle cx="86.5" cy="87.0" r="3.2"/><circle cx="88.1" cy="83.1" r="3.2"/><circle cx="92.0" cy="81.5" r="3.2"/><circle cx="95.9" cy="83.1" r="3.2"/></g></svg>');el.appendChild(sp);})();
+ document.getElementById("t1").textContent=t.h1;document.getElementById("soon").textContent=t.soon;document.getElementById("t2").textContent=t.p;
  document.getElementById("t3").textContent=t.c;document.getElementById("t4").textContent=t.cp;
  ["cta1","cta2"].forEach(function(id){var a=document.getElementById(id);a.textContent=t.cta;a.href=tg("");});
  var vb=document.getElementById("vb"),ig=document.getElementById("ig");
