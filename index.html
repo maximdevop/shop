@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font:600 24px Cormorant Garamond,Georgia,serif;letter-spacing:.02em}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -99,7 +99,8 @@ h2{font:600 30px Cormorant Garamond,Georgia,serif;margin:0 0 6px}
 .sort{max-width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 14px Manrope,system-ui,sans-serif}
 .badge{position:absolute;z-index:1;top:8px;left:8px;background:var(--acc);color:var(--accink);font:600 12px/1 Manrope,system-ui,sans-serif;padding:5px 9px;border-radius:999px}
 .badge.out{background:var(--ink);color:var(--bg)}
-.card.out .pic img{opacity:.45;filter:grayscale(.7)}
+.card.out{opacity:.7}
+.card.out:hover{opacity:.85}
 .stock{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .stock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
 .card.out .stock::before{background:var(--mute)}
@@ -181,6 +182,7 @@ var cat="all",sort="def",VISIBLE=[];
 function vis(){var a=[];PRODUCTS.forEach(function(p,i){if(cat==="all"||p.cat===cat)a.push(i);});
  if(sort==="asc")a.sort(function(x,y){return PRODUCTS[x].price-PRODUCTS[y].price||x-y;});
  else if(sort==="desc")a.sort(function(x,y){return PRODUCTS[y].price-PRODUCTS[x].price||x-y;});
+ a.sort(function(x,y){return (PRODUCTS[x].st==="out")-(PRODUCTS[y].st==="out");});
  return a;}
 function card(i,pos){
  var p=PRODUCTS[i],t=T[lang],out=p.st==="out",n=p[lang],m=p["m"+lang];
