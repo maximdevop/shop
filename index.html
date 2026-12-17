@@ -337,12 +337,12 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
  for(var i=0;i<=N;i++){var q=i<=HALF?bez(L0,L1,L2,i/HALF):bez(R2,R1,R0,(i-HALF)/HALF);if(i===HALF)q=[200,223];
   P.push({x:q[0],y:q[1],px:q[0],py:q[1],w:(i===0||i===N)?0:(i===HALF?0.15:1)});}
  var hp={x:200,y:223+HEART,px:200,py:223+HEART,w:0.3};P.push(hp);var HI=P.length-1,BAIL=P[HALF];
- var G=0.3,DAMP=0.986,ITER=14,yaw=0,yv=0,phase=0,grab=-1,gx=0,gy=0,clock=0;
+ var G=0.3,DAMP=0.98,VMAX=3.5,ITER=14,yaw=0,yv=0,phase=0,grab=-1,gx=0,gy=0,clock=0;
  function link(a,b,len,ia,ib){var dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1e-6,wa=ia===grab?0:a.w,wb=ib===grab?0:b.w,ws=wa+wb;if(!ws)return;
   var f=(d-len)/d/ws;a.x+=dx*f*wa;a.y+=dy*f*wa;b.x-=dx*f*wb;b.y-=dy*f*wb;}
  function step(){
   clock+=16;var e=0;
-  for(var i=0;i<P.length;i++){var p=P[i];if(!p.w||i===grab)continue;var vx=(p.x-p.px)*DAMP,vy=(p.y-p.py)*DAMP;e+=Math.abs(vx)+Math.abs(vy);p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G;}
+  for(var i=0;i<P.length;i++){var p=P[i];if(!p.w||i===grab)continue;var vx=(p.x-p.px)*DAMP,vy=(p.y-p.py)*DAMP,sp=Math.sqrt(vx*vx+vy*vy);if(sp>VMAX){vx*=VMAX/sp;vy*=VMAX/sp;}e+=Math.abs(vx)+Math.abs(vy);p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G;}
   if(!reduce)hp.x+=Math.sin(clock/1700)*0.012;
   if(grab>=0){var g=P[grab];g.px=g.x;g.py=g.y;g.x+=(gx-g.x)*0.6;g.y+=(gy-g.y)*0.6;}
   for(var it=0;it<ITER;it++){for(var j=0;j<N;j++)link(P[j],P[j+1],SEG,j,j+1);link(BAIL,hp,HEART,HALF,HI);}
@@ -386,7 +386,7 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
  var visible=true,running=false,last=0,acc=0,lastScroll=window.scrollY;
  function frame(t){running=false;if(!visible)return;var dt=last?Math.min(48,t-last):16;last=t;acc+=dt;
   var dy=window.scrollY-lastScroll;lastScroll=window.scrollY;
-  if(dy){dy=Math.max(-70,Math.min(70,dy))/box.s;for(var i=1;i<P.length;i++){var p=P[i];if(!p.w||i===grab)continue;p.py-=dy*0.22;}hp.px+=dy*0.09;}
+  if(dy){dy=Math.max(-24,Math.min(24,dy))/box.s;for(var i=1;i<P.length;i++){var p=P[i];if(!p.w||i===grab)continue;p.py-=dy*0.045;}hp.px+=dy*0.02;}
   while(acc>=16){step();acc-=16;}draw();go();}
  function go(){if(!running&&visible){running=true;requestAnimationFrame(frame);}}
  if(window.IntersectionObserver)new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible){last=0;lastScroll=window.scrollY;go();}}).observe(hero);
