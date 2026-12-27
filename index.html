@@ -267,6 +267,8 @@ var DELIVERY = {
   {h:"Îngrijire",t:"Scoate bijuteriile înainte de duș, piscină și somn și nu aplica parfum pe ele. Păstrează-le în săculeț sau cutie și șterge-le cu o cârpă moale și uscată."}]}
 };
 /* =================== КАК ДОБАВИТЬ ИЛИ ИЗМЕНИТЬ ТОВАР ===================
+   Товары теперь берутся из Google Таблицы. Список ниже запасной: он показывается, пока таблица загружается или если она недоступна.
+
    Один товар = одна строка в списке PRODUCTS ниже. Проще всего скопировать похожую строку целиком и поменять значения.
    Пример:
    {ru:"Часы классические", ro:"Ceas clasic", dru:"Серебристый корпус", dro:"Carcasă argintie", price:600, img:"photos/chasy1.jpg", cat:"watch"},
@@ -300,7 +302,7 @@ function sizeList(L,t){return L.length>1?L.slice(0,-1).join(", ")+t.and+L[L.leng
 var PRODUCTS = [
  {ru:"Цепочка Chrome Hearts", ro:"Lanț Chrome Hearts", dru:"Готический стиль, серебристый", dro:"Stil gotic, metal argintiu", price:400, img:"photos/tsepochkach.jpg?v=2", cat:"chain"},
  {ru:"Браслет Chrome Hearts", ro:"Brățară Chrome Hearts", dru:"Звенья с крестами, серебристый цвет", dro:"Zale cu cruci, culoare argintie", price:400, img:"photos/bracletch.jpg?v=2", cat:"bracelet"},
- {ru:"Кольцо Chrome Hearts", ro:"Inel Chrome Hearts", dru:"Тонкий ободок, готический узор", dro:"Bandă subțire, model gotic", price:300, img:"photos/kolto.jpg?v=2", cat:"ring"},
+ {ru:"Кольцо Chrome Hearts", ro:"Inel Chrome Hearts", dru:"Тонкий ободок, готический узор", dro:"Bandă subțire, model gotic", price:300, img:"photos/kolto.jpg?v=2", cat:"ring", st:"out"},
  {ru:"Кольцо с розовым сердцем", ro:"Inel cu inimă roz", dru:"Сердце в обрамлении кристаллов", dro:"Inimă înconjurată de cristale", price:450, img:"photos/ring-rozovoe.jpg", cat:"ring", gift:1, sz:["16,5","17"]},
  {ru:"Кольцо с белым сердцем", ro:"Inel cu inimă albă", dru:"Сердце в обрамлении кристаллов", dro:"Inimă înconjurată de cristale", price:450, img:"photos/ring-beloe.jpg", cat:"ring", gift:1, sz:["16,5","17"]},
  {ru:"Кольцо с красным сердцем", ro:"Inel cu inimă roșie", dru:"Сердце в обрамлении кристаллов", dro:"Inimă înconjurată de cristale", price:450, img:"photos/ring-krasnoe.jpg", cat:"ring", gift:1, sz:["16,5","17"]},
@@ -597,6 +599,47 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeBt
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});drawGrid();});
 document.getElementById("sort").addEventListener("change",function(){sort=this.value;drawGrid();});
 render();
+/* ===== Товары из Google Таблицы =====
+   Сайт сразу показывает PRODUCTS (или последнюю удачно загруженную таблицу), потом подставляет свежие данные.
+   Если таблица закрыта, пустая или Google не ответил, остаётся то, что уже показано. */
+(function(){
+ var URL_CSV="https://docs.google.com/spreadsheets/d/1c4TcypCwdYwVmJCEzyYuBomuK5Xqqk6aAv0KQ4elxJo/export?format=csv&gid=1053887343",KEY="sheet1";
+ function csv(x){var R=[],r=[],c="",q=false;x=x.replace(/^\uFEFF/,"");
+  for(var i=0;i<x.length;i++){var h=x[i];
+   if(q){if(h==='"'){if(x[i+1]==='"'){c+=h;i++;}else q=false;}else c+=h;}
+   else if(h==='"')q=true;else if(h===","){r.push(c);c="";}
+   else if(h==="\n"){r.push(c);R.push(r);r=[];c="";}else if(h!=="\r")c+=h;}
+  if(c||r.length){r.push(c);R.push(r);}return R;}
+ function norm(x){return String(x||"").replace(/\s+/g," ").trim();}
+ function parse(x){var R=csv(x),H=(R.shift()||[]).map(function(h){return norm(h).toLowerCase();}),out=[];
+  if(["название (рус)","цена, лей","раздел"].some(function(h){return H.indexOf(h)<0;}))return null;
+  R.forEach(function(r){
+   function g(h){var k=H.indexOf(h);return k<0?"":norm(r[k]);}
+   var ru=g("название (рус)"),price=parseFloat(g("цена, лей").replace(/\s/g,"").replace(",",".")),
+    cn=g("раздел").toLowerCase(),c=CATS.filter(function(k){return k.ru.toLowerCase()===cn;})[0];
+   if(!ru||!(price>0)||!c)return;
+   var dru=g("описание (рус)"),p={ru:ru,ro:g("название (рум)")||ru,dru:dru,dro:g("описание (рум)")||dru,price:price,cat:c.k},
+    im=g("фото").replace(/^\/?photos\//,""),tag={"новинка":"new","хит":"hit","последний":"last"}[g("метка").toLowerCase()],
+    sz=g("размеры кольца").split(";").map(function(z){return z.trim().replace(".",",");}).filter(function(z){return /^\d+(,\d+)?$/.test(z);}),
+    m=g("материал (рус)"),mo=g("материал (рум)");
+   if(/^[\w\-]+(\.[\w\-]+)*\.(jpe?g|png|webp)(\?v=\d+)?$/i.test(im))p.img="photos/"+im;
+   if(g("наличие").toLowerCase()==="нет")p.st="out";
+   if(tag)p.tag=tag;if(sz.length)p.sz=sz;if(m||mo){p.mru=m||mo;p.mro=mo||m;}
+   if(g("подарок").toLowerCase()==="да"&&price<=500)p.gift=1;
+   out.push(p);});
+  return out.length?out:null;}
+ function apply(L){
+  if(!L||JSON.stringify(L)===JSON.stringify(PRODUCTS))return;
+  /* не меняем список, пока открыта карточка, фото или вопрос */
+  if(["ps","lb","ask","size"].some(function(id){return !document.getElementById(id).hidden;})){setTimeout(function(){apply(L);},500);return;}
+  PRODUCTS.splice.apply(PRODUCTS,[0,PRODUCTS.length].concat(L));
+  if(cat==="gift"&&!giftOn())cat="all";
+  drawGift();drawChips();drawGrid();}
+ try{var old=localStorage.getItem(KEY);if(old)apply(parse(old));}catch(e){}
+ if(!window.fetch)return;
+ fetch(URL_CSV,{credentials:"omit",cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(x){
+  var L=parse(x);if(!L)return;try{localStorage.setItem(KEY,x);}catch(e){}apply(L);}).catch(function(){});
+})();
 </script>
 </body>
 </html>
